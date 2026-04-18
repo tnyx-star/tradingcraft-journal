@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradingCraft Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04342C;--bg2:#062820;--bg3:#041e16;
+  --card:rgba(8,80,65,0.55);--card2:rgba(4,52,44,0.75);--card3:rgba(3,38,30,0.9);
+  --teal:#1D9E75;--teal2:#0F6E56;--teal3:#5DCAA5;--teal4:#9FE1CB;--teal5:#E1F5EE;
+  --acc:#FAC775;--acc2:#BA7517;--acc3:rgba(250,199,117,0.18);
+  --red:#F09595;--red2:#A32D2D;--red3:rgba(240,149,149,0.15);
+  --grn:#5DCAA5;--grn3:rgba(93,202,165,0.15);
+  --b1:rgba(93,202,165,0.14);--b2:rgba(93,202,165,0.28);--b3:rgba(93,202,165,0.45);
+  --txt:#E1F5EE;--txt2:#9FE1CB;--txt3:#5DCAA5;--txt4:#2a6e5a;
+  --white:#F0FBF7;
+  --sw:#FAC775;--sc:#9FE1CB;
+  --bull:#1D9E75;--bull2:#0F6E56;--bull3:#5DCAA5;--bull4:#9FE1CB;
+}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:none;}
+*::-webkit-scrollbar{display:none;}
+html,body{height:100%;scrollbar-width:none;}
+body::-webkit-scrollbar{display:none;}
+body{font-family:'Syne',sans-serif;background:#062820;color:var(--txt);min-height:100vh;}
+.app{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:16px 12px 24px;}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 18px;border-bottom:1px solid var(--b2);margin-bottom:18px;}
+.logo{display:flex;align-items:center;gap:11px;}
+.ln{font-size:19px;font-weight:800;color:var(--white);letter-spacing:-.02em;text-shadow:0 0 8px rgba(240,251,247,0.95),0 0 20px rgba(93,202,165,0.6),0 0 40px rgba(29,158,117,0.35);}
+.ls{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);letter-spacing:.14em;text-transform:uppercase;}
+.clk-t{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--teal3);text-align:right;}
+.clk-d{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);margin-top:2px;text-align:right;}
+
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:4px;margin-bottom:18px;overflow-x:auto;}
+.tab{flex:1;min-width:72px;padding:8px 10px;background:transparent;border:none;color:var(--txt4);font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:7px;transition:all .14s;white-space:nowrap;}
+.tab.active{background:var(--teal);color:#04342C;}
+.tab:hover:not(.active){color:var(--txt);background:rgba(29,158,117,0.15);}
+.panel{display:none;}.panel.active{display:block;animation:fi .18s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* SECTION LABEL */
+.sl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt4);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--b1);}
+
+/* CARD */
+.card{background:var(--card2);border:1px solid var(--b1);border-radius:12px;padding:18px;margin-bottom:14px;}
+
+/* STATS GRID */
+.sg4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.sg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.sg2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.sb{background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:13px 12px;}
+.sb-l{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt4);margin-bottom:5px;}
+.sb-v{font-family:'Space Mono',monospace;font-size:21px;font-weight:700;color:var(--white);}
+.sb-v.pos{color:var(--acc);}
+.sb-v.neg{color:var(--red);}
+.sb-v.teal{color:var(--teal3);}
+.sb-sub{font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4);margin-top:3px;}
+
+/* CALENDAR */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.cal-mn{font-size:26px;font-weight:800;color:var(--white);letter-spacing:-.02em;}
+.cal-ys{font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4);margin-top:2px;}
+.nb{width:40px;height:40px;border-radius:8px;background:var(--card);border:1px solid var(--b2);color:var(--teal3);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.nb:hover{background:var(--teal2);color:var(--white);}
+.cal-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+.cdn{text-align:center;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:var(--txt4);letter-spacing:.1em;padding:5px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cc{min-height:62px;background:var(--card);border:1px solid var(--b1);border-radius:8px;padding:6px 5px 5px;cursor:pointer;transition:all .14s;display:flex;flex-direction:column;height:auto;}
+.cc:hover{border-color:var(--teal3);background:rgba(29,158,117,0.16);}
+.cc.empty{background:transparent;border-color:transparent;cursor:default;}
+.cc.today{border-color:var(--teal3);background:rgba(29,158,117,0.18);box-shadow:0 0 0 1px var(--teal3) inset;}
+.cc.has-t{border-color:rgba(250,199,117,0.45);}
+
+/* PAST — brighter, extra glow on border and background */
+.cc.past{
+  opacity:1;
+  background:rgba(29,158,117,0.14);
+  border-color:rgba(93,202,165,0.35);
+  box-shadow:0 0 8px rgba(29,158,117,0.25), 0 0 2px rgba(93,202,165,0.2) inset;
+}
+.cc.past .cn{
+  color:#C8EFE0;
+  text-shadow:0 0 8px rgba(159,225,203,1),0 0 18px rgba(93,202,165,0.9),0 0 32px rgba(29,158,117,0.7);
+}
+
+/* FUTURE — dimmed, barely visible, faint border */
+.cc.future{
+  opacity:1;
+  background:rgba(8,50,40,0.3);
+  border-color:rgba(93,202,165,0.06);
+  cursor:default;
+}
+.cc.future:hover{
+  border-color:rgba(93,202,165,0.06);
+  background:rgba(8,50,40,0.3);
+}
+.cc.future .cn{
+  color:rgba(93,202,165,0.28);
+  text-shadow:none;
+}
+.cn{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--teal4);line-height:1;
+  text-shadow:0 0 6px rgba(159,225,203,1),0 0 14px rgba(93,202,165,0.8),0 0 28px rgba(29,158,117,0.5);}
+
+/* Today circle — continuous outward pulse */
+@keyframes todayPulse {
+  0%   { box-shadow: 0 0 0 0px rgba(29,158,117,0.85), 0 0 0 0px rgba(29,158,117,0.5), 0 0 10px rgba(29,158,117,0.6); }
+  50%  { box-shadow: 0 0 0 6px rgba(29,158,117,0.25), 0 0 0 12px rgba(29,158,117,0.08), 0 0 18px rgba(29,158,117,0.5); }
+  100% { box-shadow: 0 0 0 0px rgba(29,158,117,0.0),  0 0 0 0px rgba(29,158,117,0.0),  0 0 10px rgba(29,158,117,0.6); }
+}
+.tn{
+  background:var(--teal);color:#04342C;
+  width:26px;height:26px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;
+  animation: todayPulse 2s ease-in-out infinite;
+}
+.cpills{margin-top:auto;display:flex;flex-direction:column;gap:2px;}
+.cp{font-family:'Space Mono',monospace;font-size:8px;font-weight:700;padding:2px 5px;border-radius:3px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cp.sw{background:rgba(250,199,117,0.22);color:var(--sw);
+  text-shadow:0 0 6px rgba(250,199,117,1),0 0 14px rgba(250,199,117,0.7),0 0 26px rgba(250,199,117,0.4);}
+.cp.sc{background:rgba(159,225,203,0.18);color:var(--sc);
+  text-shadow:0 0 6px rgba(159,225,203,1),0 0 14px rgba(93,202,165,0.7),0 0 26px rgba(93,202,165,0.4);}
+.cp.pnl.pos{background:rgba(29,158,117,0.2);color:#5DCAA5;
+  text-shadow:0 0 6px rgba(93,202,165,1),0 0 14px rgba(29,158,117,0.8),0 0 26px rgba(29,158,117,0.5);}
+.cp.pnl.neg{background:rgba(240,149,149,0.18);color:var(--red);
+  text-shadow:0 0 6px rgba(240,149,149,1),0 0 14px rgba(240,149,149,0.7),0 0 26px rgba(240,149,149,0.4);}
+
+/* FORMS */
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.fr4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+.fg{margin-bottom:10px;}
+.fg label{display:block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px;}
+input,select,textarea{width:100%;background:rgba(4,52,44,0.9);border:1px solid var(--b2);border-radius:6px;color:var(--txt);font-family:'Space Mono',monospace;font-size:12px;padding:8px 10px;outline:none;transition:border-color .14s;}
+input:focus,select:focus,textarea:focus{border-color:var(--teal3);}
+select option{background:#062820;}
+textarea{resize:vertical;min-height:54px;font-size:11px;line-height:1.5;}
+input[type=range]{padding:0;height:4px;accent-color:var(--teal);}
+
+/* BUTTONS */
+.btn{padding:9px 17px;border:none;border-radius:7px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .14s;}
+.bp{background:var(--teal);color:#04342C;}.bp:hover{background:var(--teal3);}
+.bg{background:transparent;color:var(--txt2);border:1px solid var(--b2);}.bg:hover{border-color:var(--teal3);color:var(--teal3);}
+.bd{background:transparent;color:var(--red);border:1px solid rgba(240,149,149,0.22);font-size:10px;padding:5px 9px;}.bd:hover{background:var(--red3);}
+.bsm{padding:7px 13px;font-size:10px;}
+.save-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--b1);}
+.empty{text-align:center;padding:30px 0;color:var(--txt4);font-family:'Space Mono',monospace;font-size:11px;}
+
+/* TAGS */
+.tag{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;}
+.tg-sw{background:var(--acc3);color:var(--sw);}
+.tg-sc{background:rgba(159,225,203,0.13);color:var(--sc);}
+.tg-buy{background:rgba(93,202,165,0.16);color:var(--teal3);}
+.tg-sell{background:var(--red3);color:var(--red);}
+.tg-fx{background:rgba(93,202,165,0.1);color:var(--sc);}
+.tg-crypto{background:var(--acc3);color:var(--sw);}
+.tg-synth{background:rgba(176,136,255,0.12);color:#c4a8ff;}
+.tg-pos{background:var(--grn3);color:var(--teal3);}
+.tg-neg{background:var(--red3);color:var(--red);}
+.tg-neu{background:rgba(93,202,165,0.08);color:var(--txt4);}
+.tg-em{background:rgba(176,136,255,0.1);color:#c4a8ff;cursor:pointer;}
+.tg-mk{background:rgba(240,149,149,0.1);color:var(--red);cursor:pointer;}
+.tg-st{background:var(--acc3);color:var(--sw);cursor:pointer;}
+
+/* MODAL */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(3,24,18,0.82);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:14px;animation:fi .15s ease;}
+.modal{background:linear-gradient(145deg,#0b4438,#062a1e);border:1px solid var(--b2);border-radius:16px;padding:22px;width:100%;max-width:600px;max-height:92vh;overflow-y:auto;box-shadow:0 28px 64px rgba(0,0,0,0.55);}
+.mhdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;}
+.mdate{font-size:26px;font-weight:800;color:var(--white);letter-spacing:-.02em;}
+.mday{font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4);margin-top:2px;}
+.mcl{width:32px;height:32px;border-radius:7px;background:var(--card);border:1px solid var(--b2);color:var(--txt4);font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.mcl:hover{color:var(--red);border-color:rgba(240,149,149,0.4);}
+
+/* TRADE LOG TABLE */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt4);padding:8px 10px;border-bottom:1px solid var(--b1);text-align:left;white-space:nowrap;}
+td{font-family:'Space Mono',monospace;font-size:11px;color:var(--txt2);padding:9px 10px;border-bottom:1px solid var(--b1);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(29,158,117,0.06);}
+
+/* TRADE COUNTERS */
+.tcg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.tcb{background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:13px;text-align:center;}
+.tcl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:7px;}
+.tcv{font-family:'Space Mono',monospace;font-size:30px;font-weight:700;}
+.tcv.sw{color:var(--sw);}
+.tcv.sc{color:var(--sc);}
+.tcbts{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:7px;}
+.tcbt{width:30px;height:30px;border-radius:6px;background:var(--card);border:1px solid var(--b2);color:var(--txt);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .1s;}
+.tcbt:hover{border-color:var(--teal3);color:var(--teal3);}
+
+/* SETUP ITEMS */
+.si-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.si{display:flex;align-items:center;justify-content:space-between;background:rgba(4,52,44,0.9);border:1px solid var(--b1);border-left:3px solid var(--teal);border-radius:7px;padding:9px 12px;animation:fi .14s ease;}
+.si.buy{border-left-color:var(--teal3);}
+.si.sell{border-left-color:var(--red);}
+.si-info{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.s-ast{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--white);}
+.s-note{font-size:10px;color:var(--txt4);}
+
+/* TRADE ENTRY FORM */
+.trade-form{background:rgba(4,52,44,0.9);border:1px solid var(--b1);border-radius:10px;padding:16px;margin-bottom:14px;}
+
+/* EMOTION / MISTAKE TAGS */
+.tag-pick{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.tpick{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;padding:3px 9px;border-radius:4px;cursor:pointer;transition:all .12s;border:1px solid transparent;}
+.tpick:hover{opacity:0.8;}
+.tpick.sel{box-shadow:0 0 0 1px rgba(255,255,255,0.4) inset;}
+
+/* RATING STARS */
+.stars{display:flex;gap:4px;margin-bottom:4px;}
+.star{font-size:18px;cursor:pointer;color:var(--txt4);transition:color .1s;line-height:1;}
+.star.on{color:var(--acc);}
+
+/* PnL indicator on trade rows */
+.pnl-pos{color:var(--acc)!important;}
+.pnl-neg{color:var(--red)!important;}
+
+/* BAR CHART */
+.bc{margin-top:12px;}
+.br{display:flex;align-items:center;gap:7px;margin-bottom:6px;}
+.brl{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);width:30px;flex-shrink:0;text-align:right;}
+.brt{flex:1;background:var(--b1);border-radius:3px;height:13px;overflow:hidden;}
+.brf{height:100%;border-radius:3px;transition:width .55s cubic-bezier(.4,0,.2,1);min-width:3px;}
+.brf.pos{background:var(--acc);}
+.brf.neg{background:var(--red2);}
+.brv{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);width:64px;text-align:right;flex-shrink:0;}
+
+/* NOTEBOOK */
+.nb-entry{background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+.nb-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.nb-date{font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4);}
+.nb-title{font-size:14px;font-weight:700;color:var(--white);}
+.nb-body{font-size:12px;color:var(--txt2);line-height:1.6;white-space:pre-wrap;}
+
+/* MONTHLY / YEARLY */
+.me{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:13px 16px;margin-bottom:9px;}
+.me-n{font-size:14px;font-weight:700;color:var(--white);}
+.me-d{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);margin-top:3px;}
+.me-p{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;text-align:right;}
+.me-p.pos{color:var(--acc);}
+.me-p.neg{color:var(--red);}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--teal);color:#04342C;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:9px 20px;border-radius:7px;z-index:999;transition:transform .22s;pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ANALYTICS */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.chart-box{background:var(--card2);border:1px solid var(--b1);border-radius:10px;padding:16px;}
+.chart-title{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt4);margin-bottom:14px;}
+.donut-wrap{display:flex;align-items:center;gap:16px;}
+.donut-svg{flex-shrink:0;}
+.donut-legend{display:flex;flex-direction:column;gap:7px;}
+.dl-item{display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--txt2);}
+.dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.heatrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px;}
+.heat{border-radius:5px;padding:7px 4px;text-align:center;background:var(--card);border:1px solid var(--b1);}
+.heat-d{font-family:'Space Mono',monospace;font-size:9px;color:var(--txt4);margin-bottom:3px;}
+.heat-v{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--white);}
+
+/* SCORE */
+.score-circle{width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--teal) calc(var(--pct)*3.6deg),var(--b1) 0deg);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;}
+.score-inner{width:68px;height:68px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.score-num{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--white);}
+.score-lbl{font-family:'Space Mono',monospace;font-size:8px;color:var(--txt4);}
+
+@media(max-width:580px){
+  .sg4,.sg3{grid-template-columns:1fr 1fr;}
+  .fr3,.fr4,.fr{grid-template-columns:1fr;}
+  .chart-grid{grid-template-columns:1fr;}
+  .cc{min-height:52px;}
+  .cn{font-size:11px;}
+  .tabs{font-size:10px;}
+}
+
+/* ── HIGH CONTRAST OVERRIDES ── */
+:root{
+  --txt:#F0FBF7;
+  --txt2:#C8EFE0;
+  --txt3:#7DDBB8;
+  --txt4:#5aaa8a;
+  --white:#FFFFFF;
+}
+body{color:var(--txt);}
+.sb-l,.chart-title,.sl,.cdn,.cal-ys,.mday,.clk-d,.ls,
+.heat-d,.nb-date,.me-d,.brv,.brl,.tclbl,.fg label,
+.score-lbl,.sb-sub,.empty,.s-note,.nb-body,.dl-item{
+  color:var(--txt4);
+}
+.sb-v{color:var(--white);}
+.ln,.cal-mn,.mdate,.me-n,.nb-title,.s-ast,.score-num{color:var(--white);}
+.tab:not(.active){color:var(--txt3);}
+.clk-t{color:var(--teal3);}
+td{color:var(--txt2);}
+th{color:var(--txt4);}
+.tcv.sw{color:#FFD580;}
+.tcv.sc{color:#A8EDD4;}
+.me-p.pos,.pnl-pos,.sb-v.pos{color:#FFD580;}
+.me-p.neg,.pnl-neg,.sb-v.neg{color:#FF9494;}
+.star.on{color:#FFD580;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="logo">
+    <svg width="42" height="44" viewBox="0 0 42 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+      <defs>
+        <filter id="gt" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="1.6" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="gw" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="2" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- LEFT candle — moved right, closer to middle -->
+      <line x1="11" y1="3" x2="11" y2="9" stroke="#5DCAA5" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="8" y="9" width="6" height="15" rx="1" fill="#1D9E75" filter="url(#gt)"/>
+      <line x1="11" y1="24" x2="11" y2="30" stroke="#5DCAA5" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- MIDDLE candle — white, small, dropped low -->
+      <line x1="21" y1="26" x2="21" y2="30" stroke="#F0FBF7" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="18" y="30" width="6" height="5" rx="1" fill="#F0FBF7" filter="url(#gw)"/>
+      <line x1="21" y1="35" x2="21" y2="39" stroke="#F0FBF7" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- RIGHT candle — moved left, closer to middle -->
+      <line x1="31" y1="2" x2="31" y2="7" stroke="#5DCAA5" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="28" y="7" width="6" height="19" rx="1" fill="#1D9E75" filter="url(#gt)"/>
+      <line x1="31" y1="26" x2="31" y2="31" stroke="#5DCAA5" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <div><div class="ln">TradingCraft</div><div class="ls">Professional Journal</div></div>
+  </div>
+  <div><div class="clk-t" id="ht">00:00</div><div class="clk-d" id="hd">—</div></div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="SW('calendar',this)">Calendar</button>
+  <button class="tab" onclick="SW('trades',this)">Trades</button>
+  <button class="tab" onclick="SW('analytics',this)">Analytics</button>
+  <button class="tab" onclick="SW('monthly',this)">Monthly</button>
+  <button class="tab" onclick="SW('notebook',this)">Notebook</button>
+</div>
+
+<!-- ═══════════ CALENDAR ═══════════ -->
+<div id="panel-calendar" class="panel active">
+  <div class="sg4" id="cal-stats"></div>
+  <div class="cal-nav">
+    <button class="nb" onclick="CM(-1)">&#8592;</button>
+    <div style="text-align:center"><div class="cal-mn" id="cal-lbl">—</div><div class="cal-ys" id="cal-sub">—</div></div>
+    <button class="nb" onclick="CM(1)">&#8594;</button>
+  </div>
+  <div class="cal-hdr"><div class="cdn">SUN</div><div class="cdn">MON</div><div class="cdn">TUE</div><div class="cdn">WED</div><div class="cdn">THU</div><div class="cdn">FRI</div><div class="cdn">SAT</div></div>
+  <div class="cal-grid" id="cal-grid"></div>
+</div>
+
+<!-- ═══════════ TRADES ═══════════ -->
+<div id="panel-trades" class="panel">
+  <div class="sg4" id="trade-stats"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <div class="sl" style="margin:0;flex:1">Trade Log</div>
+    <button class="btn bp bsm" style="margin-left:14px" onclick="openTradeForm(null)">+ Log Trade</button>
+  </div>
+
+  <!-- Filters -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="trade-filters">
+    <select id="f-mkt" onchange="renderTrades()" style="width:auto;font-size:11px;padding:6px 10px">
+      <option value="">All Markets</option><option value="fx">Forex</option><option value="crypto">Crypto</option><option value="synth">Synthetic</option>
+    </select>
+    <select id="f-type" onchange="renderTrades()" style="width:auto;font-size:11px;padding:6px 10px">
+      <option value="">All Types</option><option value="swing">Swing</option><option value="scalp">Scalp</option>
+    </select>
+    <select id="f-dir" onchange="renderTrades()" style="width:auto;font-size:11px;padding:6px 10px">
+      <option value="">All Directions</option><option value="buy">Buy</option><option value="sell">Sell</option>
+    </select>
+    <select id="f-res" onchange="renderTrades()" style="width:auto;font-size:11px;padding:6px 10px">
+      <option value="">All Results</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Breakeven</option>
+    </select>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl-wrap"><table>
+      <thead><tr>
+        <th>Date</th><th>Asset</th><th>Dir</th><th>Type</th><th>Market</th>
+        <th>Entry</th><th>Exit</th><th>SL</th><th>TP</th><th>RR</th><th>P&L</th><th>R</th><th>Rating</th><th>Tags</th><th></th>
+      </tr></thead>
+      <tbody id="trade-body"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════ ANALYTICS ═══════════ -->
+<div id="panel-analytics" class="panel">
+  <div class="sg4" id="ana-top"></div>
+
+  <div class="chart-grid">
+    <!-- Win Rate Donut -->
+    <div class="chart-box">
+      <div class="chart-title">Win / Loss / BE</div>
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="90" height="90" viewBox="0 0 90 90" id="donut-svg"></svg>
+        <div class="donut-legend" id="donut-leg"></div>
+      </div>
+    </div>
+
+    <!-- Zella Score -->
+    <div class="chart-box">
+      <div class="chart-title">Performance Score</div>
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="score-circle" id="score-circle" style="--pct:0">
+          <div class="score-inner"><div class="score-num" id="score-num">—</div><div class="score-lbl">SCORE</div></div>
+        </div>
+        <div id="score-breakdown" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4);line-height:1.8"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <!-- PnL by Market -->
+    <div class="chart-box">
+      <div class="chart-title">P&amp;L by Market</div>
+      <div class="bc" id="mkt-chart"></div>
+    </div>
+    <!-- PnL by Setup Type -->
+    <div class="chart-box">
+      <div class="chart-title">Swing vs Scalp P&amp;L</div>
+      <div class="bc" id="type-chart"></div>
+    </div>
+  </div>
+
+  <!-- Best / Worst -->
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-title">Best Trades</div>
+      <div id="best-trades"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Worst Trades</div>
+      <div id="worst-trades"></div>
+    </div>
+  </div>
+
+  <!-- Day of week performance -->
+  <div class="card">
+    <div class="chart-title">Performance by Day of Week</div>
+    <div class="heatrow" id="dow-heat"></div>
+  </div>
+
+  <!-- Emotion / Mistake breakdown -->
+  <div class="chart-grid">
+    <div class="chart-box">
+      <div class="chart-title">Emotions Tagged</div>
+      <div class="bc" id="em-chart"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Mistakes Tagged</div>
+      <div class="bc" id="mk-chart"></div>
+    </div>
+  </div>
+
+  <!-- Drawdown -->
+  <div class="card">
+    <div class="chart-title" style="margin-bottom:8px">Drawdown Metrics</div>
+    <div class="sg3" id="dd-stats"></div>
+  </div>
+</div>
+
+<!-- ═══════════ MONTHLY ═══════════ -->
+<div id="panel-monthly" class="panel">
+  <div class="sl">Record Month</div>
+  <div class="card">
+    <div class="fr">
+      <div class="fg"><label>Month</label><input type="month" id="m-month" oninput="prevM()"></div>
+      <div class="fg"><label>Currency</label><select id="m-cur" onchange="prevM()"><option value="USD">USD $</option><option value="USDT">USDT</option><option value="ZWG">ZWG</option></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Opening Balance</label><input type="number" id="m-open" placeholder="0.00" step="0.01" oninput="prevM()"></div>
+      <div class="fg"><label>Closing Balance</label><input type="number" id="m-close" placeholder="0.00" step="0.01" oninput="prevM()"></div>
+    </div>
+
+    <!-- LIVE P&L BREAKDOWN CARD -->
+    <div id="m-breakdown" style="display:none;background:rgba(4,52,44,0.9);border:1px solid var(--b2);border-radius:10px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt4);margin-bottom:12px">Live P&amp;L Breakdown</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px">
+        <div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Opening</div>
+          <div id="bd-open" style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--white)">—</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Net P&amp;L</div>
+          <div id="bd-pnl" style="font-family:'Space Mono',monospace;font-size:22px;font-weight:700">—</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Closing</div>
+          <div id="bd-close" style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--white)">—</div>
+        </div>
+      </div>
+      <!-- Progress bar -->
+      <div style="position:relative;height:8px;background:var(--b1);border-radius:4px;margin-bottom:10px;overflow:hidden">
+        <div id="bd-bar" style="height:100%;border-radius:4px;width:0%;transition:width .5s ease;background:var(--teal)"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div style="background:var(--card);border:1px solid var(--b1);border-radius:7px;padding:10px;text-align:center">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Return %</div>
+          <div id="bd-pct" style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700">—</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--b1);border-radius:7px;padding:10px;text-align:center">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Difference</div>
+          <div id="bd-diff" style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700">—</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--b1);border-radius:7px;padding:10px;text-align:center">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);margin-bottom:4px">Result</div>
+          <div id="bd-res" style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fg"><label>Notes</label><textarea id="m-notes" placeholder="Key observations, market conditions..."></textarea></div>
+    <div class="save-bar"><button class="btn bp" onclick="saveM()">Save Month</button></div>
+  </div>
+  <div class="sl">All Records</div>
+  <div id="month-list"></div>
+  <div class="sl" style="margin-top:16px">Yearly P&amp;L</div>
+  <div id="yearly-box"></div>
+</div>
+
+<!-- ═══════════ NOTEBOOK ═══════════ -->
+<div id="panel-notebook" class="panel">
+  <div class="sl">New Note</div>
+  <div class="card">
+    <div class="fr"><div class="fg"><label>Title</label><input id="nb-title" type="text" placeholder="Trade review, market thoughts, strategy notes..."></div>
+      <div class="fg"><label>Date</label><input id="nb-date" type="date"></div></div>
+    <div class="fg"><label>Content</label><textarea id="nb-body" style="min-height:100px" placeholder="Write your thoughts, observations, post-session review..."></textarea></div>
+    <div class="save-bar"><button class="btn bp" onclick="saveNote()">Save Note</button></div>
+  </div>
+  <div class="sl">Notes</div>
+  <div id="nb-list"></div>
+</div>
+
+</div><!-- /app -->
+
+<!-- ═══════════ DAY MODAL ═══════════ -->
+<div id="ov" class="ov" style="display:none" onclick="closeOv(event)">
+<div class="modal">
+  <div class="mhdr">
+    <div>
+      <div class="mdate" id="m-dlbl">—</div>
+      <div class="mday" id="m-ddlbl">—</div>
+      <span id="modal-badge" style="display:none;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-top:6px;display:none"></span>
+    </div>
+    <button class="mcl" onclick="closeM()">&#x2715;</button>
+  </div>
+
+  <div class="sl">Trade Count (End of Day)</div>
+  <div class="tcg">
+    <div class="tcb"><div class="tcl">Swing Trades</div><div class="tcv sw" id="tc-sw">0</div>
+      <div class="tcbts"><button class="tcbt" onclick="adj('sw',-1)">&#8722;</button><button class="tcbt" onclick="adj('sw',1)">&#43;</button></div></div>
+    <div class="tcb"><div class="tcl">Scalp Trades</div><div class="tcv sc" id="tc-sc">0</div>
+      <div class="tcbts"><button class="tcbt" onclick="adj('sc',-1)">&#8722;</button><button class="tcbt" onclick="adj('sc',1)">&#43;</button></div></div>
+  </div>
+
+  <!-- Setups (today only) -->
+  <div id="sec-set" style="display:none">
+    <div class="sl">Morning Setups</div>
+    <div class="fr"><div class="fg"><label>Asset / Pair</label><input id="s-as" type="text" placeholder="XAUUSD, BTCUSDT, Vol75..."></div>
+      <div class="fg"><label>Direction</label><select id="s-di"><option value="buy">Buy</option><option value="sell">Sell</option><option value="neutral">Neutral</option></select></div></div>
+    <div class="fr3">
+      <div class="fg"><label>Type</label><select id="s-ty"><option value="swing">Swing</option><option value="scalp">Scalp</option></select></div>
+      <div class="fg"><label>Market</label><select id="s-mk"><option value="fx">Forex</option><option value="crypto">Crypto</option><option value="synth">Synthetic</option></select></div>
+      <div class="fg"><label>Note</label><input id="s-no" type="text" placeholder="FVG, sweep..."></div>
+    </div>
+    <button class="btn bp bsm" style="margin-bottom:12px" onclick="addSetup()">+ Log Setup</button>
+    <div class="si-list" id="si-list"></div>
+  </div>
+
+  <!-- Past setups read-only -->
+  <div id="sec-past" style="display:none">
+    <div class="sl">Setups That Day</div>
+    <div class="si-list" id="past-si"></div>
+  </div>
+
+  <div class="save-bar">
+    <span id="tc-tot" style="font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4)">0 trades</span>
+    <button class="btn bg bsm" onclick="closeM()">Close</button>
+    <button class="btn bp" id="modal-save-btn" onclick="saveDay()">Save Day</button>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TRADE FORM MODAL ═══════════ -->
+<div id="tf-ov" class="ov" style="display:none" onclick="closeTFOv(event)">
+<div class="modal" style="max-width:680px">
+  <div class="mhdr"><div><div class="mdate" id="tf-title">Log Trade</div></div><button class="mcl" onclick="closeTF()">&#x2715;</button></div>
+
+  <div class="fr3">
+    <div class="fg"><label>Date</label><input type="date" id="tf-date"></div>
+    <div class="fg"><label>Asset / Pair</label><input type="text" id="tf-asset" placeholder="XAUUSD"></div>
+    <div class="fg"><label>Session</label>
+      <select id="tf-sess"><option value="london">London</option><option value="newyork">New York</option><option value="asia">Asia</option><option value="frankfurt">Frankfurt</option></select></div>
+  </div>
+  <div class="fr4">
+    <div class="fg"><label>Direction</label><select id="tf-dir"><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
+    <div class="fg"><label>Type</label><select id="tf-type"><option value="swing">Swing</option><option value="scalp">Scalp</option></select></div>
+    <div class="fg"><label>Market</label><select id="tf-mkt"><option value="fx">Forex</option><option value="crypto">Crypto</option><option value="synth">Synthetic</option></select></div>
+    <div class="fg"><label>Result</label><select id="tf-res"><option value="win">Win</option><option value="loss">Loss</option><option value="be">Breakeven</option></select></div>
+  </div>
+  <div class="fr4">
+    <div class="fg"><label>Entry Price</label><input type="number" id="tf-en" placeholder="0.00" step="any"></div>
+    <div class="fg"><label>Exit Price</label><input type="number" id="tf-ex" placeholder="0.00" step="any"></div>
+    <div class="fg"><label>Stop Loss</label><input type="number" id="tf-sl" placeholder="0.00" step="any"></div>
+    <div class="fg"><label>Take Profit</label><input type="number" id="tf-tp" placeholder="0.00" step="any"></div>
+  </div>
+  <div class="fr3">
+    <div class="fg"><label>P&L (USD/USDT)</label><input type="number" id="tf-pnl" placeholder="0.00" step="0.01" oninput="calcRR()"></div>
+    <div class="fg"><label>Risk Amount ($)</label><input type="number" id="tf-risk" placeholder="0.00" step="0.01" oninput="calcRR()"></div>
+    <div class="fg"><label>R Multiple (auto)</label><input type="number" id="tf-r" placeholder="auto" step="0.01" readonly style="opacity:0.6"></div>
+  </div>
+  <div class="fr"><div class="fg"><label>Risk:Reward Ratio (planned)</label><input type="text" id="tf-rr" placeholder="e.g. 1:3"></div>
+    <div class="fg"><label>% Account Risked</label><input type="number" id="tf-pct" placeholder="1.0" step="0.1"></div></div>
+
+  <!-- Rating -->
+  <div class="fg"><label>Trade Rating</label>
+    <div class="stars" id="star-row">
+      <span class="star" onclick="setStar(1)">★</span><span class="star" onclick="setStar(2)">★</span><span class="star" onclick="setStar(3)">★</span><span class="star" onclick="setStar(4)">★</span><span class="star" onclick="setStar(5)">★</span>
+    </div>
+    <input type="hidden" id="tf-star" value="0">
+  </div>
+
+  <!-- Emotions -->
+  <div class="fg"><label>Emotions</label>
+    <div class="tag-pick" id="em-pick">
+      <span class="tpick tg-em" onclick="toggleTag('em','Confident')">Confident</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Disciplined')">Disciplined</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','FOMO')">FOMO</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Hesitant')">Hesitant</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Anxious')">Anxious</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Calm')">Calm</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Revenge')">Revenge</span>
+      <span class="tpick tg-em" onclick="toggleTag('em','Patient')">Patient</span>
+    </div>
+    <input type="hidden" id="tf-em" value="">
+  </div>
+
+  <!-- Mistakes -->
+  <div class="fg"><label>Mistakes</label>
+    <div class="tag-pick" id="mk-pick">
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Early Entry')">Early Entry</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Late Entry')">Late Entry</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Moved SL')">Moved SL</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Early Exit')">Early Exit</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Oversize')">Oversize</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','No Confirmation')">No Confirmation</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','Revenge Trade')">Revenge Trade</span>
+      <span class="tpick tg-mk" onclick="toggleTag('mk','FOMO Entry')">FOMO Entry</span>
+    </div>
+    <input type="hidden" id="tf-mk" value="">
+  </div>
+
+  <!-- Setup tags -->
+  <div class="fg"><label>Setup Tags</label>
+    <div class="tag-pick" id="st-pick">
+      <span class="tpick tg-st" onclick="toggleTag('st','Liquidity Sweep')">Liquidity Sweep</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','FVG')">FVG</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','FIMB')">FIMB</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','BOS')">BOS</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','AMD')">AMD</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','OB')">OB</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','Reversal')">Reversal</span>
+      <span class="tpick tg-st" onclick="toggleTag('st','Continuation')">Continuation</span>
+    </div>
+    <input type="hidden" id="tf-st" value="">
+  </div>
+
+  <div class="fg"><label>Notes / Rationale</label><textarea id="tf-notes" placeholder="Why you took the trade, what you observed, post-trade review..."></textarea></div>
+
+  <div class="save-bar">
+    <button class="btn bg bsm" onclick="closeTF()">Cancel</button>
+    <button class="btn bp" onclick="saveTrade()">Save Trade</button>
+  </div>
+</div>
+</div>
+
+<div class="toast" id="toast-el"></div>
+
+<script>
+// ─── CONSTANTS ───
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MA=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MKL={fx:'FX',crypto:'Crypto',synth:'Synth'};
+const p2=n=>String(n).padStart(2,'0');
+const todayK=()=>{const n=new Date();return`${n.getFullYear()}-${p2(n.getMonth()+1)}-${p2(n.getDate())}`;};
+const fmtL=k=>{const d=new Date(k+'T00:00:00');return`${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`;};
+const fmtM=k=>{const[y,m]=k.split('-');return`${MN[+m-1]} ${y}`;};
+const fmtK=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const monKey=k=>k.slice(0,7);
+
+// ─── STATE ───
+let D=JSON.parse(localStorage.getItem('tcj4')||'{}');
+if(!D.days)  D.days={};
+if(!D.months)D.months={};
+if(!D.sets)  D.sets={};
+if(!D.trades)D.trades=[];
+if(!D.notes) D.notes=[];
+const save=()=>localStorage.setItem('tcj4',JSON.stringify(D));
+
+// ─── CLOCK ───
+setInterval(()=>{
+  const n=new Date();
+  document.getElementById('ht').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('hd').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+},1000);
+(()=>{const n=new Date();document.getElementById('ht').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('hd').textContent=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});})();
+
+// ─── TABS ───
+function SW(id,btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+  if(id==='trades')   {renderTrades();renderTradeStats();}
+  if(id==='analytics')renderAnalytics();
+  if(id==='monthly')  {renderMonthly();renderYearly();}
+  if(id==='notebook') renderNotes();
+}
+
+// ─── TOAST ───
+function toast(msg){const e=document.getElementById('toast-el');e.textContent=msg;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400);}
+
+// ─── CALENDAR ───
+let vY=new Date().getFullYear(),vM=new Date().getMonth();
+function CM(d){vM+=d;if(vM<0){vM=11;vY--;}if(vM>11){vM=0;vY++;}renderCal();}
+
+function renderCal(){
+  const tS=todayK();
+  const dim=new Date(vY,vM+1,0).getDate();
+  const fd=new Date(vY,vM,1).getDay();
+  document.getElementById('cal-lbl').textContent=MN[vM];
+  document.getElementById('cal-sub').textContent=`${vY}  ·  ${dim} days`;
+
+  // month totals
+  let msw=0,msc=0,mdays=0,mpnl=0;
+  for(let d=1;d<=dim;d++){
+    const k=`${vY}-${p2(vM+1)}-${p2(d)}`;
+    const dayRec=D.days[k];
+    const daySw=dayRec?(dayRec.swing||0):0;
+    const daySc=dayRec?(dayRec.scalp||0):0;
+    const dayTrades=D.trades.filter(t=>t.date===k).length;
+    // Only count as a traded day if swing/scalp were actually recorded > 0 OR trades logged
+    if(daySw>0||daySc>0||dayTrades>0) mdays++;
+    msw+=daySw; msc+=daySc;
+    D.trades.filter(t=>t.date===k).forEach(t=>mpnl+=(t.pnl||0));
+  }
+  const [sc,se]=mpnl>=0?['var(--acc)','pos']:['var(--red)','neg'];
+  document.getElementById('cal-stats').innerHTML=`
+    <div class="sb"><div class="sb-l">Days Traded</div><div class="sb-v">${mdays}</div></div>
+    <div class="sb"><div class="sb-l">Swing Trades</div><div class="sb-v" style="color:var(--sw)">${msw}</div></div>
+    <div class="sb"><div class="sb-l">Scalp Trades</div><div class="sb-v" style="color:var(--sc)">${msc}</div></div>
+    <div class="sb"><div class="sb-l">Month P&L</div><div class="sb-v ${se}">${mpnl>=0?'+':''}${mpnl.toFixed(2)}</div></div>
+  `;
+
+  const g=document.getElementById('cal-grid');g.innerHTML='';
+  for(let i=0;i<fd;i++){const e=document.createElement('div');e.className='cc empty';g.appendChild(e);}
+  for(let day=1;day<=dim;day++){
+    const k=`${vY}-${p2(vM+1)}-${p2(day)}`;
+    const isT=k===tS;
+    const dd=D.days[k];
+    const dayPnl=D.trades.filter(t=>t.date===k).reduce((a,t)=>a+(t.pnl||0),0);
+    const c=document.createElement('div');
+    let cls='cc';
+    if(isT)cls+=' today';
+    else if(k<tS)cls+=' past';
+    else cls+=' future';
+    if(dd&&(dd.swing||dd.scalp)){cls+=dayPnl>=0?' has-t':' has-l';}
+    c.className=cls;c.onclick=()=>openDay(k);
+    const numH=isT?`<div class="cn"><span class="tn">${day}</span></div>`:`<div class="cn">${day}</div>`;
+    let pills='';
+    if(dd){
+      if(dd.swing)pills+=`<div class="cp sw">${dd.swing} sw</div>`;
+      if(dd.scalp)pills+=`<div class="cp sc">${dd.scalp} sc</div>`;
+    }
+    if(dayPnl!==0)pills+=`<div class="cp pnl ${dayPnl>=0?'pos':'neg'}">${dayPnl>=0?'+':''}${dayPnl.toFixed(0)}</div>`;
+    c.innerHTML=numH+`<div class="cpills">${pills}</div>`;
+    g.appendChild(c);
+  }
+}
+
+// ─── DAY MODAL ───
+let mKey=null;
+function openDay(k){
+  mKey=k;
+  const today=todayK();
+  const isT=k===today;
+  const isPast=k<today;
+  const isFuture=k>today;
+  const isReadOnly=isPast||isFuture;
+
+  const dd=D.days[k]||{swing:0,scalp:0};
+  const d=new Date(k+'T00:00:00');
+  document.getElementById('m-dlbl').textContent=fmtL(k);
+  document.getElementById('m-ddlbl').textContent=DN[d.getDay()];
+  document.getElementById('tc-sw').textContent=dd.swing||0;
+  document.getElementById('tc-sc').textContent=dd.scalp||0;
+  updTot();
+
+  // Badge showing read-only reason
+  const badge=document.getElementById('modal-badge');
+  if(isPast){
+    badge.textContent='Past Day — View Only';
+    badge.style.display='inline-block';
+    badge.style.background='rgba(93,202,165,0.12)';
+    badge.style.color='var(--txt3)';
+  } else if(isFuture){
+    badge.textContent='Future Day — Not Yet';
+    badge.style.display='inline-block';
+    badge.style.background='rgba(176,136,255,0.12)';
+    badge.style.color='#c4a8ff';
+  } else {
+    badge.style.display='none';
+  }
+
+  // Counter buttons — disable if not today
+  document.querySelectorAll('.tcbt').forEach(btn=>{
+    btn.disabled=isReadOnly;
+    btn.style.opacity=isReadOnly?'0.3':'1';
+    btn.style.cursor=isReadOnly?'not-allowed':'pointer';
+  });
+
+  // Save button
+  const saveBtn=document.getElementById('modal-save-btn');
+  saveBtn.style.display=isReadOnly?'none':'inline-block';
+
+  // Today: show setup entry form
+  document.getElementById('sec-set').style.display=isT?'':'none';
+
+  // Past with setups: show read-only list
+  const hasPastSetups=isReadOnly&&D.sets[k]&&D.sets[k].length;
+  document.getElementById('sec-past').style.display=hasPastSetups?'':'none';
+  if(hasPastSetups)renderPastSI(k);
+
+  // Today: render editable setup list
+  if(isT)renderSI();
+
+  document.getElementById('ov').style.display='flex';
+}
+function closeM(){document.getElementById('ov').style.display='none';mKey=null;}
+function closeOv(e){if(e.target===document.getElementById('ov'))closeM();}
+
+function adj(t,d){
+  const el=document.getElementById('tc-'+t);
+  el.textContent=Math.max(0,(parseInt(el.textContent)||0)+d);updTot();
+}
+function updTot(){
+  const sw=parseInt(document.getElementById('tc-sw').textContent)||0;
+  const sc=parseInt(document.getElementById('tc-sc').textContent)||0;
+  document.getElementById('tc-tot').textContent=`${sw+sc} trade${sw+sc!==1?'s':''}`;
+}
+function saveDay(){
+  if(mKey!==todayK())return; // safety guard
+  const sw=parseInt(document.getElementById('tc-sw').textContent)||0;
+  const sc=parseInt(document.getElementById('tc-sc').textContent)||0;
+  if(!D.days[mKey])D.days[mKey]={};
+  D.days[mKey].swing=sw;D.days[mKey].scalp=sc;
+  if(D.sets[mKey])D.days[mKey].setups=(D.sets[mKey]||[]).map(s=>`${s.asset} ${s.dir.toUpperCase()} ${s.type}`);
+  save();renderCal();closeM();toast(`Saved — ${sw} swing / ${sc} scalp`);
+}
+
+// ─── SETUPS ───
+function addSetup(){
+  const asset=document.getElementById('s-as').value.trim().toUpperCase();
+  if(!asset){alert('Enter an asset');return;}
+  const k=todayK();if(!D.sets[k])D.sets[k]=[];
+  D.sets[k].push({id:Date.now(),asset,dir:document.getElementById('s-di').value,type:document.getElementById('s-ty').value,market:document.getElementById('s-mk').value,note:document.getElementById('s-no').value.trim()});
+  save();document.getElementById('s-as').value='';document.getElementById('s-no').value='';renderSI();toast('Setup logged');
+}
+function rmSI(id){const k=todayK();D.sets[k]=(D.sets[k]||[]).filter(s=>s.id!==id);save();renderSI();}
+function siH(s,del){return`<div class="si ${s.dir}"><div class="si-info"><span class="s-ast">${s.asset}</span><span class="tag tg-${s.type==='swing'?'sw':'sc'}">${s.type}</span><span class="tag tg-${s.dir}">${s.dir.toUpperCase()}</span><span class="tag tg-${s.market}">${MKL[s.market]}</span>${s.note?`<span class="s-note">— ${s.note}</span>`:''}</div>${del?`<button class="btn bd" onclick="rmSI(${s.id})">✕</button>`:''}</div>`;}
+function renderSI(){const k=todayK();const it=D.sets[k]||[];document.getElementById('si-list').innerHTML=it.length?it.map(s=>siH(s,true)).join(''):'<div class="empty">No setups logged yet</div>';}
+function renderPastSI(k){const it=D.sets[k]||[];document.getElementById('past-si').innerHTML=it.length?it.map(s=>siH(s,false)).join(''):'<div class="empty">No setups recorded</div>';}
+
+// ─── TRADE FORM ───
+let editingId=null;
+const emSel=[],mkSel=[],stSel=[];let starVal=0;
+
+function openTradeForm(id){
+  editingId=id;
+  emSel.length=0;mkSel.length=0;stSel.length=0;starVal=0;
+  // Reset all
+  ['tf-date','tf-asset','tf-en','tf-ex','tf-sl','tf-tp','tf-pnl','tf-risk','tf-r','tf-rr','tf-pct','tf-notes'].forEach(i=>document.getElementById(i).value='');
+  ['tf-dir','tf-type','tf-mkt','tf-res','tf-sess'].forEach(i=>document.getElementById(i).selectedIndex=0);
+  document.getElementById('tf-em').value='';document.getElementById('tf-mk').value='';document.getElementById('tf-st').value='';document.getElementById('tf-star').value='0';
+  document.querySelectorAll('.tpick').forEach(t=>t.classList.remove('sel'));
+  document.querySelectorAll('.star').forEach(s=>s.classList.remove('on'));
+  document.getElementById('tf-date').value=todayK();
+
+  if(id!==null){
+    const t=D.trades.find(t=>t.id===id);
+    if(!t)return;
+    document.getElementById('tf-title').textContent='Edit Trade';
+    document.getElementById('tf-date').value=t.date||'';
+    document.getElementById('tf-asset').value=t.asset||'';
+    document.getElementById('tf-en').value=t.entry||'';
+    document.getElementById('tf-ex').value=t.exit||'';
+    document.getElementById('tf-sl').value=t.sl||'';
+    document.getElementById('tf-tp').value=t.tp||'';
+    document.getElementById('tf-pnl').value=t.pnl||'';
+    document.getElementById('tf-risk').value=t.risk||'';
+    document.getElementById('tf-r').value=t.r||'';
+    document.getElementById('tf-rr').value=t.rr||'';
+    document.getElementById('tf-pct').value=t.pct||'';
+    document.getElementById('tf-notes').value=t.notes||'';
+    ['tf-dir','tf-type','tf-mkt','tf-res','tf-sess'].forEach(i=>{const el=document.getElementById(i);const k=i.replace('tf-','');const v=t[k]||t[i.replace('tf-','')];if(v)[...el.options].forEach((o,j)=>{if(o.value===v)el.selectedIndex=j;});});
+    // Stars
+    starVal=t.rating||0;document.getElementById('tf-star').value=starVal;
+    document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('on',i<starVal));
+    // Tags
+    const parseTags=(str,arr,cls)=>{if(!str)return;str.split(',').filter(Boolean).forEach(tag=>{arr.push(tag);document.querySelectorAll('.'+cls).forEach(el=>{if(el.textContent.trim()===tag)el.classList.add('sel');});});};
+    parseTags(t.emotions,emSel,'tg-em');parseTags(t.mistakes,mkSel,'tg-mk');parseTags(t.setups,stSel,'tg-st');
+  } else {
+    document.getElementById('tf-title').textContent='Log Trade';
+  }
+  document.getElementById('tf-ov').style.display='flex';
+}
+function closeTF(){document.getElementById('tf-ov').style.display='none';editingId=null;}
+function closeTFOv(e){if(e.target===document.getElementById('tf-ov'))closeTF();}
+
+function setStar(n){
+  starVal=n;document.getElementById('tf-star').value=n;
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+function toggleTag(type,val){
+  const map={em:emSel,mk:mkSel,st:stSel};const hidId={em:'tf-em',mk:'tf-mk',st:'tf-st'};
+  const cls={em:'tg-em',mk:'tg-mk',st:'tg-st'};
+  const arr=map[type];const idx=arr.indexOf(val);
+  if(idx>-1)arr.splice(idx,1);else arr.push(val);
+  document.getElementById(hidId[type]).value=arr.join(',');
+  // update visual
+  document.querySelectorAll('.'+cls[type]).forEach(el=>{if(el.textContent.trim()===val)el.classList.toggle('sel',arr.includes(val));});
+}
+function calcRR(){
+  const pnl=parseFloat(document.getElementById('tf-pnl').value)||0;
+  const risk=parseFloat(document.getElementById('tf-risk').value)||0;
+  if(risk&&pnl!==null){document.getElementById('tf-r').value=(pnl/risk).toFixed(2);}
+}
+function saveTrade(){
+  const asset=document.getElementById('tf-asset').value.trim().toUpperCase();
+  if(!asset){alert('Enter an asset');return;}
+  const t={
+    id:editingId!==null?editingId:Date.now(),
+    date:document.getElementById('tf-date').value||todayK(),
+    asset,
+    dir:document.getElementById('tf-dir').value,
+    type:document.getElementById('tf-type').value,
+    mkt:document.getElementById('tf-mkt').value,
+    res:document.getElementById('tf-res').value,
+    sess:document.getElementById('tf-sess').value,
+    entry:parseFloat(document.getElementById('tf-en').value)||null,
+    exit:parseFloat(document.getElementById('tf-ex').value)||null,
+    sl:parseFloat(document.getElementById('tf-sl').value)||null,
+    tp:parseFloat(document.getElementById('tf-tp').value)||null,
+    pnl:parseFloat(document.getElementById('tf-pnl').value)||0,
+    risk:parseFloat(document.getElementById('tf-risk').value)||null,
+    r:parseFloat(document.getElementById('tf-r').value)||null,
+    rr:document.getElementById('tf-rr').value,
+    pct:parseFloat(document.getElementById('tf-pct').value)||null,
+    rating:starVal,
+    emotions:document.getElementById('tf-em').value,
+    mistakes:document.getElementById('tf-mk').value,
+    setups:document.getElementById('tf-st').value,
+    notes:document.getElementById('tf-notes').value.trim(),
+  };
+  if(editingId!==null){const i=D.trades.findIndex(x=>x.id===editingId);if(i>-1)D.trades[i]=t;}
+  else D.trades.push(t);
+  save();closeTF();renderTrades();renderTradeStats();renderCal();toast(editingId!==null?'Trade updated':'Trade logged');editingId=null;
+}
+function delTrade(id){if(!confirm('Delete this trade?'))return;D.trades=D.trades.filter(t=>t.id!==id);save();renderTrades();renderTradeStats();renderCal();}
+
+// ─── TRADE TABLE ───
+function filteredTrades(){
+  const fm=document.getElementById('f-mkt').value;
+  const ft=document.getElementById('f-type').value;
+  const fd=document.getElementById('f-dir').value;
+  const fr=document.getElementById('f-res').value;
+  return D.trades.filter(t=>
+    (!fm||t.mkt===fm)&&(!ft||t.type===ft)&&(!fd||t.dir===fd)&&(!fr||t.res===fr)
+  ).sort((a,b)=>b.date.localeCompare(a.date));
+}
+function stars(n){return'★'.repeat(n)+'☆'.repeat(5-n);}
+function renderTrades(){
+  const ts=filteredTrades();
+  const tb=document.getElementById('trade-body');
+  if(!ts.length){tb.innerHTML=`<tr><td colspan="15" style="text-align:center;padding:30px;color:var(--txt4);font-family:'Space Mono',monospace;font-size:11px">No trades yet — click + Log Trade to add your first trade</td></tr>`;return;}
+  tb.innerHTML=ts.map(t=>{
+    const ps=t.pnl>=0?'pnl-pos':'pnl-neg';
+    const sign=t.pnl>=0?'+':'';
+    const em=t.emotions?t.emotions.split(',').filter(Boolean).map(e=>`<span class="tag tg-em" style="font-size:8px;margin:1px">${e}</span>`).join(''):'';
+    const mk=t.mistakes?t.mistakes.split(',').filter(Boolean).map(e=>`<span class="tag tg-mk" style="font-size:8px;margin:1px">${e}</span>`).join(''):'';
+    const st=t.setups?t.setups.split(',').filter(Boolean).map(e=>`<span class="tag tg-st" style="font-size:8px;margin:1px">${e}</span>`).join(''):'';
+    const tags=[em,mk,st].filter(Boolean).join('');
+    return`<tr>
+      <td style="color:var(--txt4);font-size:10px">${t.date}</td>
+      <td style="color:var(--white);font-weight:700">${t.asset}</td>
+      <td><span class="tag tg-${t.dir}">${t.dir.toUpperCase()}</span></td>
+      <td><span class="tag tg-${t.type==='swing'?'sw':'sc'}">${t.type}</span></td>
+      <td><span class="tag tg-${t.mkt}">${MKL[t.mkt]}</span></td>
+      <td>${t.entry||'—'}</td>
+      <td>${t.exit||'—'}</td>
+      <td>${t.sl||'—'}</td>
+      <td>${t.tp||'—'}</td>
+      <td>${t.rr||'—'}</td>
+      <td class="${ps}">${sign}${t.pnl.toFixed(2)}</td>
+      <td class="${t.r>=0?'pnl-pos':'pnl-neg'}">${t.r!==null?`${t.r>=0?'+':''}${t.r}R`:'—'}</td>
+      <td style="color:var(--acc)">${t.rating?stars(t.rating):'—'}</td>
+      <td style="max-width:140px">${tags||'—'}</td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn bg bsm" onclick="openTradeForm(${t.id})" style="padding:4px 8px;font-size:9px">Edit</button>
+        <button class="btn bd" onclick="delTrade(${t.id})">✕</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function renderTradeStats(){
+  const ts=D.trades;
+  const tot=ts.length;
+  const wins=ts.filter(t=>t.res==='win').length;
+  const losses=ts.filter(t=>t.res==='loss').length;
+  const wr=tot?((wins/tot)*100).toFixed(1):0;
+  const totalPnl=ts.reduce((a,t)=>a+(t.pnl||0),0);
+  const avgR=ts.filter(t=>t.r!==null).length?ts.filter(t=>t.r!==null).reduce((a,t)=>a+(t.r||0),0)/ts.filter(t=>t.r!==null).length:0;
+  const grossWin=ts.filter(t=>t.pnl>0).reduce((a,t)=>a+t.pnl,0);
+  const grossLoss=Math.abs(ts.filter(t=>t.pnl<0).reduce((a,t)=>a+t.pnl,0));
+  const pf=grossLoss?( grossWin/grossLoss).toFixed(2):'∞';
+  document.getElementById('trade-stats').innerHTML=`
+    <div class="sb"><div class="sb-l">Total Trades</div><div class="sb-v">${tot}</div><div class="sb-sub">${wins}W / ${losses}L</div></div>
+    <div class="sb"><div class="sb-l">Win Rate</div><div class="sb-v ${wr>=50?'pos':''}">${wr}%</div></div>
+    <div class="sb"><div class="sb-l">Total P&L</div><div class="sb-v ${totalPnl>=0?'pos':'neg'}">${totalPnl>=0?'+':''}${totalPnl.toFixed(2)}</div></div>
+    <div class="sb"><div class="sb-l">Profit Factor</div><div class="sb-v ${parseFloat(pf)>=1?'pos':''}">${pf}</div><div class="sb-sub">Avg ${avgR>=0?'+':''}${avgR.toFixed(2)}R</div></div>
+  `;
+}
+
+// ─── ANALYTICS ───
+function renderAnalytics(){
+  const ts=D.trades;
+  const tot=ts.length;
+  const wins=ts.filter(t=>t.res==='win').length;
+  const losses=ts.filter(t=>t.res==='loss').length;
+  const bes=ts.filter(t=>t.res==='be').length;
+  const wr=tot?((wins/tot)*100).toFixed(1):0;
+  const totalPnl=ts.reduce((a,t)=>a+(t.pnl||0),0);
+  const grossWin=ts.filter(t=>t.pnl>0).reduce((a,t)=>a+t.pnl,0);
+  const grossLoss=Math.abs(ts.filter(t=>t.pnl<0).reduce((a,t)=>a+t.pnl,0));
+  const pf=grossLoss?(grossWin/grossLoss).toFixed(2):'∞';
+  const avgWin=wins?(grossWin/wins).toFixed(2):0;
+  const avgLoss=losses?(grossLoss/losses).toFixed(2):0;
+  const rVals=ts.filter(t=>t.r!==null).map(t=>t.r||0);
+  const avgR=rVals.length?(rVals.reduce((a,b)=>a+b,0)/rVals.length).toFixed(2):0;
+
+  // Top stats
+  document.getElementById('ana-top').innerHTML=`
+    <div class="sb"><div class="sb-l">Win Rate</div><div class="sb-v ${wr>=50?'pos':''}">${wr}%</div><div class="sb-sub">${wins}W / ${losses}L / ${bes}BE</div></div>
+    <div class="sb"><div class="sb-l">Profit Factor</div><div class="sb-v ${parseFloat(pf)>=1?'pos':'neg'}">${pf}</div></div>
+    <div class="sb"><div class="sb-l">Avg R</div><div class="sb-v ${avgR>=0?'pos':'neg'}">${avgR>=0?'+':''}${avgR}R</div></div>
+    <div class="sb"><div class="sb-l">Net P&L</div><div class="sb-v ${totalPnl>=0?'pos':'neg'}">${totalPnl>=0?'+':''}${totalPnl.toFixed(2)}</div></div>
+  `;
+
+  // Donut
+  const svg=document.getElementById('donut-svg');
+  const cx=45,cy=45,r=32,stroke=14;
+  const total2=Math.max(wins+losses+bes,1);
+  const wPct=(wins/total2)*100,lPct=(losses/total2)*100,bPct=(bes/total2)*100;
+  const circ=2*Math.PI*r;
+  const wArc=circ*(wPct/100),lArc=circ*(lPct/100),bArc=circ*(bPct/100);
+  const toD=(arc,offset)=>`stroke-dasharray="${arc} ${circ}" stroke-dashoffset="${-offset}"`;
+  svg.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(93,202,165,0.12)" stroke-width="${stroke}"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1D9E75" stroke-width="${stroke}" ${toD(wArc,0)} transform="rotate(-90 ${cx} ${cy})"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#F09595" stroke-width="${stroke}" ${toD(lArc,wArc)} transform="rotate(-90 ${cx} ${cy})"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FAC775" stroke-width="${stroke}" ${toD(bArc,wArc+lArc)} transform="rotate(-90 ${cx} ${cy})"/>`;
+  document.getElementById('donut-leg').innerHTML=`
+    <div class="dl-item"><div class="dl-dot" style="background:#1D9E75"></div>Win ${wins} (${wPct.toFixed(0)}%)</div>
+    <div class="dl-item"><div class="dl-dot" style="background:#F09595"></div>Loss ${losses} (${lPct.toFixed(0)}%)</div>
+    <div class="dl-item"><div class="dl-dot" style="background:#FAC775"></div>BE ${bes} (${bPct.toFixed(0)}%)</div>
+    <div class="dl-item" style="margin-top:8px;font-size:9px;color:var(--txt4)">Avg Win: +${avgWin}</div>
+    <div class="dl-item" style="font-size:9px;color:var(--txt4)">Avg Loss: -${avgLoss}</div>
+  `;
+
+  // Score (0-100): win rate 40pts + PF 30pts + consistency 30pts
+  const wrScore=Math.min(wr*0.8,40);
+  const pfScore=Math.min(parseFloat(pf)*15,30);
+  const avgRScore=Math.min(Math.max((parseFloat(avgR)+1)*10,0),30);
+  const score=tot?Math.round(wrScore+pfScore+avgRScore):0;
+  document.getElementById('score-circle').style.setProperty('--pct',score);
+  document.getElementById('score-num').textContent=score;
+  document.getElementById('score-breakdown').innerHTML=`Win Rate: ${wrScore.toFixed(0)}/40<br>Profit Factor: ${pfScore.toFixed(0)}/30<br>Avg R: ${avgRScore.toFixed(0)}/30`;
+
+  // PnL by market
+  const mkts={fx:0,crypto:0,synth:0};
+  ts.forEach(t=>mkts[t.mkt]=(mkts[t.mkt]||0)+(t.pnl||0));
+  const mkMax=Math.max(...Object.values(mkts).map(Math.abs),1);
+  document.getElementById('mkt-chart').innerHTML=Object.entries(mkts).map(([k,v])=>{
+    const w=Math.round((Math.abs(v)/mkMax)*100);const s=v>=0?'+':'';
+    return`<div class="br"><span class="brl">${MKL[k]}</span><div class="brt"><div class="brf ${v>=0?'pos':'neg'}" style="width:${w}%"></div></div><span class="brv">${s}${v.toFixed(2)}</span></div>`;
+  }).join('');
+
+  // PnL by type
+  const types={swing:0,scalp:0};
+  ts.forEach(t=>types[t.type]=(types[t.type]||0)+(t.pnl||0));
+  const tyMax=Math.max(...Object.values(types).map(Math.abs),1);
+  document.getElementById('type-chart').innerHTML=Object.entries(types).map(([k,v])=>{
+    const w=Math.round((Math.abs(v)/tyMax)*100);const s=v>=0?'+':'';
+    return`<div class="br"><span class="brl">${k==='swing'?'SW':'SC'}</span><div class="brt"><div class="brf ${v>=0?'pos':'neg'}" style="width:${w}%"></div></div><span class="brv">${s}${v.toFixed(2)}</span></div>`;
+  }).join('');
+
+  // Best / Worst
+  const sorted=[...ts].sort((a,b)=>(b.pnl||0)-(a.pnl||0));
+  const bestH=t=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--b1)"><span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--white)">${t.asset}</span><span class="tag tg-${t.pnl>=0?'pos':'neg'}" style="font-size:10px">${t.pnl>=0?'+':''}${t.pnl.toFixed(2)}</span></div>`;
+  document.getElementById('best-trades').innerHTML=sorted.slice(0,5).map(bestH).join('')||'<div class="empty">No trades yet</div>';
+  document.getElementById('worst-trades').innerHTML=sorted.slice(-5).reverse().map(bestH).join('')||'<div class="empty">No trades yet</div>';
+
+  // Day of week
+  const dow={0:{n:'Sun',pnl:0,c:0},1:{n:'Mon',pnl:0,c:0},2:{n:'Tue',pnl:0,c:0},3:{n:'Wed',pnl:0,c:0},4:{n:'Thu',pnl:0,c:0}};
+  ts.forEach(t=>{const d=new Date(t.date+'T00:00:00').getDay();if(dow[d]){dow[d].pnl+=(t.pnl||0);dow[d].c++;}});
+  document.getElementById('dow-heat').innerHTML=Object.values(dow).map(d=>{
+    const bg=d.pnl>0?'rgba(29,158,117,0.2)':d.pnl<0?'rgba(240,149,149,0.12)':'var(--card)';
+    return`<div class="heat" style="background:${bg}"><div class="heat-d">${d.n}</div><div class="heat-v" style="color:${d.pnl>=0?'var(--teal3)':'var(--red)'}">${d.pnl>=0?'+':''}${d.pnl.toFixed(0)}</div><div style="font-family:'Space Mono',monospace;font-size:8px;color:var(--txt4)">${d.c} trades</div></div>`;
+  }).join('');
+
+  // Emotions / Mistakes
+  const emCount={},mkCount={};
+  ts.forEach(t=>{(t.emotions||'').split(',').filter(Boolean).forEach(e=>emCount[e]=(emCount[e]||0)+1);(t.mistakes||'').split(',').filter(Boolean).forEach(e=>mkCount[e]=(mkCount[e]||0)+1);});
+  const maxEM=Math.max(...Object.values(emCount),1);
+  const maxMK=Math.max(...Object.values(mkCount),1);
+  document.getElementById('em-chart').innerHTML=Object.entries(emCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="br"><span class="brl" style="width:64px;font-size:8px">${k.slice(0,8)}</span><div class="brt"><div class="brf pos" style="width:${Math.round((v/maxEM)*100)}%"></div></div><span class="brv">${v}</span></div>`).join('')||'<div class="empty">No emotions tagged</div>';
+  document.getElementById('mk-chart').innerHTML=Object.entries(mkCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="br"><span class="brl" style="width:64px;font-size:8px">${k.slice(0,8)}</span><div class="brt"><div class="brf neg" style="width:${Math.round((v/maxMK)*100)}%"></div></div><span class="brv">${v}</span></div>`).join('')||'<div class="empty">No mistakes tagged</div>';
+
+  // Drawdown
+  let peak=0,dd=0,maxDD=0,maxDDpct=0,bal=0;
+  const sortedT=[...ts].sort((a,b)=>a.date.localeCompare(b.date));
+  sortedT.forEach(t=>{bal+=(t.pnl||0);if(bal>peak)peak=bal;const cur=peak-bal;if(cur>maxDD){maxDD=cur;if(peak)maxDDpct=(cur/peak)*100;}});
+  const consec={loss:0,win:0};let curL=0,curW=0,mxL=0,mxW=0;
+  sortedT.forEach(t=>{if(t.res==='loss'){curL++;curW=0;}else{curW++;curL=0;}mxL=Math.max(mxL,curL);mxW=Math.max(mxW,curW);});
+  document.getElementById('dd-stats').innerHTML=`
+    <div class="sb"><div class="sb-l">Max Drawdown</div><div class="sb-v neg">${maxDD.toFixed(2)}</div><div class="sb-sub">${maxDDpct.toFixed(1)}%</div></div>
+    <div class="sb"><div class="sb-l">Max Consec. Loss</div><div class="sb-v neg">${mxL}</div></div>
+    <div class="sb"><div class="sb-l">Max Consec. Win</div><div class="sb-v pos">${mxW}</div></div>
+  `;
+}
+
+// ─── MONTHLY ───
+function prevM(){
+  const oRaw=document.getElementById('m-open').value;
+  const cRaw=document.getElementById('m-close').value;
+  const cur=document.getElementById('m-cur').value;
+  const bd=document.getElementById('m-breakdown');
+  if(oRaw===''&&cRaw===''){bd.style.display='none';return;}
+  bd.style.display='block';
+  const o=parseFloat(oRaw)||0;
+  const c=parseFloat(cRaw)||0;
+  const pnl=c-o;
+  const isPos=pnl>=0;
+  const isZero=pnl===0;
+  const sign=isPos&&!isZero?'+':'';
+  const clr=isZero?'var(--teal3)':isPos?'var(--acc)':'var(--red)';
+  const glwPos='0 0 10px rgba(250,199,117,0.9),0 0 22px rgba(250,199,117,0.5),0 0 40px rgba(250,199,117,0.2)';
+  const glwNeg='0 0 10px rgba(240,149,149,0.9),0 0 22px rgba(240,149,149,0.5),0 0 40px rgba(240,149,149,0.2)';
+  const glwNeu='0 0 10px rgba(93,202,165,0.7),0 0 20px rgba(93,202,165,0.35)';
+  const glw=isZero?glwNeu:isPos?glwPos:glwNeg;
+  const barClr=isZero?'var(--teal)':isPos?'var(--acc)':'var(--red)';
+  const barGlw=isZero?'0 0 8px rgba(29,158,117,0.7)':isPos?'0 0 8px rgba(250,199,117,0.8)':'0 0 8px rgba(240,149,149,0.8)';
+  const hasBoth=o&&c;
+
+  // Opening / closing
+  document.getElementById('bd-open').textContent=o?`${o.toFixed(2)} ${cur}`:'—';
+  document.getElementById('bd-close').textContent=c?`${c.toFixed(2)} ${cur}`:'—';
+
+  // Big centre P&L — live as they type each field
+  const pnlEl=document.getElementById('bd-pnl');
+  if(hasBoth){
+    pnlEl.textContent=`${sign}${pnl.toFixed(2)} ${cur}`;
+    pnlEl.style.color=clr;
+    pnlEl.style.textShadow=glw;
+  } else if(o&&!c){
+    pnlEl.textContent='Awaiting closing balance…';
+    pnlEl.style.color='var(--txt4)';
+    pnlEl.style.textShadow='none';
+  } else {
+    pnlEl.textContent='Awaiting opening balance…';
+    pnlEl.style.color='var(--txt4)';
+    pnlEl.style.textShadow='none';
+  }
+
+  // Progress bar
+  const barPct=hasBoth&&o?Math.min(Math.abs(pnl/o)*100,100):0;
+  const bar=document.getElementById('bd-bar');
+  bar.style.width=barPct+'%';
+  bar.style.background=barClr;
+  bar.style.boxShadow=barPct>0?barGlw:'none';
+
+  // Sub boxes
+  const pct=o?((pnl/o)*100):null;
+  const pctStr=hasBoth&&pct!==null?`${sign}${pct.toFixed(2)}%`:'—';
+
+  const pctEl=document.getElementById('bd-pct');
+  pctEl.textContent=pctStr;
+  pctEl.style.color=hasBoth?clr:'var(--txt4)';
+  pctEl.style.textShadow=hasBoth?glw:'none';
+
+  const diffEl=document.getElementById('bd-diff');
+  diffEl.textContent=hasBoth?`${sign}${pnl.toFixed(2)}`:'—';
+  diffEl.style.color=hasBoth?clr:'var(--txt4)';
+  diffEl.style.textShadow=hasBoth?glw:'none';
+
+  const resEl=document.getElementById('bd-res');
+  resEl.textContent=hasBoth?(isZero?'BREAKEVEN':isPos?'▲ PROFIT':'▼ LOSS'):'—';
+  resEl.style.color=hasBoth?clr:'var(--txt4)';
+  resEl.style.textShadow=hasBoth?glw:'none';
+}
+function saveM(){
+  const k=document.getElementById('m-month').value;if(!k){alert('Select a month');return;}
+  const o=parseFloat(document.getElementById('m-open').value);const c=parseFloat(document.getElementById('m-close').value);
+  if(isNaN(o)||isNaN(c)){alert('Enter both balances');return;}
+  D.months[k]={key:k,open:o,close:c,currency:document.getElementById('m-cur').value,notes:document.getElementById('m-notes').value.trim()};
+  save();renderMonthly();renderYearly();toast('Month saved');
+}
+function delMonth(k){if(!confirm(`Delete ${fmtM(k)}?`))return;delete D.months[k];save();renderMonthly();renderYearly();}
+function renderMonthly(){
+  const ms=Object.values(D.months).sort((a,b)=>b.key.localeCompare(a.key));
+  const el=document.getElementById('month-list');
+  if(!ms.length){el.innerHTML='<div class="empty">No monthly records yet</div>';return;}
+  el.innerHTML=ms.map(m=>{
+    const pnl=m.close-m.open,sign=pnl>=0?'+':'';const pct=m.open?((pnl/m.open)*100).toFixed(1):'—';
+    return`<div class="me"><div><div class="me-n">${fmtM(m.key)}</div><div class="me-d">Open: ${m.open.toFixed(2)} → Close: ${m.close.toFixed(2)} ${m.currency}${m.notes?' · '+m.notes.slice(0,50):''}</div></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="me-p ${pnl>=0?'pos':'neg'}">${sign}${pnl.toFixed(2)} ${m.currency}<br><span style="font-size:9px;opacity:.7">${sign}${pct}%</span></div>
+        <button class="btn bd" onclick="delMonth('${m.key}')">✕</button>
+      </div></div>`;
+  }).join('');
+}
+function renderYearly(){
+  const ms=Object.values(D.months);const byY={};
+  ms.forEach(m=>{const y=m.key.slice(0,4);if(!byY[y])byY[y]={ms:[],cur:m.currency};byY[y].ms.push(m);});
+  const years=Object.keys(byY).sort((a,b)=>b.localeCompare(a));
+  const el=document.getElementById('yearly-box');
+  if(!years.length){el.innerHTML='<div class="empty">Record monthly data to see yearly summary</div>';return;}
+  el.innerHTML=years.map(yr=>{
+    const yd=byY[yr];const sorted=[...yd.ms].sort((a,b)=>a.key.localeCompare(b.key));
+    let ypnl=0;sorted.forEach(m=>ypnl+=(m.close-m.open));
+    const fo=sorted[0]?.open||0;const pct=fo?((ypnl/fo)*100).toFixed(1):'—';const sign=ypnl>=0?'+':'';
+    const maxA=Math.max(...sorted.map(m=>Math.abs(m.close-m.open)),1);
+    const bars=sorted.map(m=>{const p=m.close-m.open,w=Math.round((Math.abs(p)/maxA)*100),s=p>=0?'+':'';
+      return`<div class="br"><span class="brl">${MA[+m.key.slice(5,7)-1]}</span><div class="brt"><div class="brf ${p>=0?'pos':'neg'}" style="width:${w}%"></div></div><span class="brv">${s}${p.toFixed(2)}</span></div>`;
+    }).join('');
+    return`<div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div><div style="font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt4)">${yr}</div>
+          <div style="font-family:'Space Mono',monospace;font-size:28px;font-weight:700;color:${ypnl>=0?'var(--acc)':'var(--red)'}">${sign}${ypnl.toFixed(2)} ${yd.cur}</div>
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--txt4)">${sign}${pct}% · ${sorted.length} months</div>
+        </div>
+        <div style="text-align:right;font-family:'Space Mono',monospace">
+          <div style="font-size:9px;color:var(--txt4)">Started</div><div style="font-size:13px;font-weight:700;color:var(--white)">${fo.toFixed(2)} ${yd.cur}</div>
+          <div style="font-size:9px;color:var(--txt4);margin-top:6px">Last Close</div><div style="font-size:13px;font-weight:700;color:var(--white)">${sorted[sorted.length-1]?.close.toFixed(2)||'—'} ${yd.cur}</div>
+        </div>
+      </div><div class="bc">${bars}</div></div>`;
+  }).join('');
+}
+
+// ─── NOTEBOOK ───
+function saveNote(){
+  const title=document.getElementById('nb-title').value.trim();
+  const body=document.getElementById('nb-body').value.trim();
+  if(!title&&!body){alert('Write something first');return;}
+  D.notes.unshift({id:Date.now(),title:title||'Untitled',body,date:document.getElementById('nb-date').value||todayK()});
+  save();document.getElementById('nb-title').value='';document.getElementById('nb-body').value='';renderNotes();toast('Note saved');
+}
+function delNote(id){if(!confirm('Delete note?'))return;D.notes=D.notes.filter(n=>n.id!==id);save();renderNotes();}
+function renderNotes(){
+  const el=document.getElementById('nb-list');
+  if(!D.notes.length){el.innerHTML='<div class="empty">No notes yet</div>';return;}
+  el.innerHTML=D.notes.map(n=>`<div class="nb-entry">
+    <div class="nb-top"><div><div class="nb-title">${n.title}</div><div class="nb-date">${fmtL(n.date)}</div></div>
+    <button class="btn bd" onclick="delNote(${n.id})">✕</button></div>
+    <div class="nb-body">${n.body}</div>
+  </div>`).join('');
+}
+
+// ─── INIT ───
+renderCal();renderTrades();renderTradeStats();
+const n=new Date();
+document.getElementById('m-month').value=`${n.getFullYear()}-${p2(n.getMonth()+1)}`;
+document.getElementById('nb-date').value=todayK();
+</script>
+</body>
+</html>
